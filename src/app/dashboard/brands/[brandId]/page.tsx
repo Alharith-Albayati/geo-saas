@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { getRequiredUser, getRequiredWorkspace } from "@/lib/session";
+import { RunScanButton } from "./_components/run-scan-button";
 import {
   createCompetitor,
   createPrompt,
@@ -53,9 +54,15 @@ export default async function BrandPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold">{brand.name}</h1>
-        <p className="text-sm text-muted-foreground">{brand.domain}</p>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold">{brand.name}</h1>
+          <p className="text-sm text-muted-foreground">{brand.domain}</p>
+        </div>
+        <RunScanButton
+          brandId={brandId}
+          workspaceId={workspace.workspaceId}
+        />
       </div>
 
       {error && (

@@ -9,6 +9,8 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { getRequiredUser, getRequiredWorkspace } from "@/lib/session";
+import { Overview } from "./_components/overview/overview";
+import { RealtimeRefresh } from "./_components/realtime-refresh";
 import { RunScanButton } from "./_components/run-scan-button";
 import {
   createCompetitor,
@@ -27,7 +29,7 @@ export default async function BrandPage({
   searchParams: Promise<{ tab?: string; error?: string }>;
 }) {
   const { brandId } = await params;
-  const { tab = "prompts", error } = await searchParams;
+  const { tab = "overview", error } = await searchParams;
 
   const user = await getRequiredUser();
   const workspace = await getRequiredWorkspace(user.id);
@@ -71,12 +73,23 @@ export default async function BrandPage({
         </p>
       )}
 
+      <RealtimeRefresh workspaceId={workspace.workspaceId} />
+
       <Tabs defaultValue={tab}>
         <TabsList>
+          <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="prompts">Prompts</TabsTrigger>
           <TabsTrigger value="competitors">Competitors</TabsTrigger>
           <TabsTrigger value="scan-history">Scan History</TabsTrigger>
         </TabsList>
+
+        {/* ── Overview ── */}
+        <TabsContent value="overview" className="pt-4">
+          <Overview
+            workspaceId={workspace.workspaceId}
+            brandId={brandId}
+          />
+        </TabsContent>
 
         {/* ── Prompts ── */}
         <TabsContent value="prompts" className="flex flex-col gap-4 pt-4">
